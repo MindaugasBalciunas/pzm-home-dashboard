@@ -1,0 +1,266 @@
+name: PZM Home Dashboard
+version: "0.2.90"
+image: "ghcr.io/mindaugasbalciunas/pzm-home-dashboard"
+slug: pzm_home_dashboard
+description: >-
+  RTSP camera streams (transcoded on-demand to HLS via ffmpeg) plus a live
+  Solar / Grid / House card driven by Home Assistant Solax entities.
+url: https://github.com/MindaugasBalciunas/pzm-home-dashboard
+arch:
+  - amd64
+  - aarch64
+init: false
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:home-lightning-bolt
+panel_title: PZM Home
+homeassistant_api: true
+ports:
+  8099/tcp: null
+ports_description:
+  8099/tcp: Web UI (leave null to use Ingress only)
+options:
+  cameras:
+    - name: Front Door
+      url: rtsp://192.168.1.10/h264Preview_01_sub
+      username: admin
+      password: ""
+      transport: tcp
+  hls_segment_seconds: 1
+  hls_list_size: 5
+  idle_shutdown_seconds: 30
+  # Prioritise latency over image quality: re-encode each stream with 1s
+  # keyframes (ultrafast x264, width capped at 1280) instead of copying
+  # the camera stream. Set false to restore the untouched original.
+  low_latency_transcode: true
+  # Cap the transcoded frame rate to cut encode CPU on weak hardware.
+  # 0 = leave the camera's own rate untouched (default). Try 12 or 15 if
+  # the box runs hot with several cameras; costs some motion smoothness.
+  stream_max_fps: 0
+  # Sign-in for the direct add-on port (e.g. an Android kiosk tablet on
+  # http://<ha-ip>:<port>/). Set a password to require it; leave it empty to
+  # keep the page open to the whole LAN. Opening the dashboard from the HA
+  # sidebar never asks — Home Assistant already signed you in. A device stays
+  # signed in for a year (renewed on use); changing the password signs every
+  # device out.
+  auth_username: "admin"
+  auth_password: ""
+  # Only matters while auth_password is empty: extra hostnames the dashboard
+  # may be opened under. IP addresses and local names (homeassistant.local,
+  # *.lan, *.ts.net, ...) always work.
+  allowed_hosts: []
+  mobile_token: ""
+  mobile_entities:
+    - sensor.p1_meter_power
+    - sensor.solax_inverter_solax_pv_power_total
+    - sensor.solax_inverter_solax_pv_power_1
+    - sensor.solax_inverter_solax_pv_power_2
+    - sensor.solax_inverter_solax_house_load
+    - sensor.solax_inverter_solax_today_s_yield
+    - sensor.solax_inverter_solax_today_s_import_energy
+    - sensor.solax_inverter_solax_today_s_export_energy
+    - sensor.solax_inverter_solax_total_yield
+    - sensor.solax_inverter_solax_inverter_temperature
+    - sensor.solax_inverter_solax_inverter_frequency
+    - sensor.solax_inverter_solax_run_mode
+    - sensor.waste_tank_level_depth
+    - sensor.waste_tank_level_liquid_level
+    - sensor.waste_tank_level_liquid_state
+    - sensor.outside_temperature_humidity_sensor_temperature
+    - sensor.outside_temperature_humidity_sensor_humidity
+  mobile_doors:
+    - binary_sensor.garage_gates_contact_sensor_door
+  mobile_person: person.pzm
+  home_assistant:
+    use_supervisor: true
+    base_url: ""
+    token: ""
+    # Select entity holding the TrackMix camera's PTZ position presets —
+    # drives the PTZ preset card (one icon button per preset).
+    ptz_preset_select: "select.trackmix_ptz_preset"
+    solar:
+      import: "sensor.solax_inverter_solax_grid_import"
+      export: "sensor.solax_inverter_solax_grid_export"
+      house_use: "sensor.solax_inverter_solax_house_load"
+      pv_total: "sensor.solax_inverter_solax_pv_power_total"
+      pv1: "sensor.solax_inverter_solax_pv_power_1"
+      pv2: "sensor.solax_inverter_solax_pv_power_2"
+      today_solar: "sensor.solax_inverter_solax_today_s_solar_energy"
+      today_export: "sensor.solax_inverter_solax_today_s_export_energy"
+      today_import: "sensor.solax_inverter_solax_today_s_import_energy"
+      total_solar: "sensor.solax_inverter_solax_total_solar_energy"
+      # Solax inverter-side DAILY stats rendered on the Grid callout
+      # (import / export / house use today). Defaults are also baked into
+      # the backend model so installs whose saved add-on options predate
+      # the keys still get the block. The frontend additionally falls back
+      # to `today_import`/`today_export` when these don't resolve, and
+      # derives house-today from the energy balance (solar + import −
+      # export) when `solax_today_house` is blank.
+      solax_today_import: "sensor.solax_inverter_solax_today_s_import_energy"
+      solax_today_export: "sensor.solax_inverter_solax_today_s_export_energy"
+      solax_today_house: ""
+      pv1_voltage: "sensor.solax_inverter_solax_pv_voltage_1"
+      pv2_voltage: "sensor.solax_inverter_solax_pv_voltage_2"
+      pv1_current: "sensor.solax_inverter_solax_pv_current_1"
+      pv2_current: "sensor.solax_inverter_solax_pv_current_2"
+      measured_power: "sensor.solax_inverter_solax_measured_power"
+      run_mode: "sensor.solax_inverter_solax_run_mode"
+      grid_runtime: "sensor.solax_inverter_solax_grid_mode_runtime"
+      # HomeWizard / Kaifa P1 utility meter — grid-side lifetime kWh totals.
+      p1_import_total: "sensor.p1_meter_energy_import"
+      p1_export_total: "sensor.p1_meter_energy_export"
+      # Toggle chips rendered inside the Electricity tile. Any HA domain
+      # works — switch / light / input_boolean / script / cover / lock.
+      # `icon` uses the shared tile-icon catalog (auto, light, lamp,
+      # torch, sign, switch, rgb, water, …).
+      controls:
+        - name: "Terrace torch"
+          entity: "switch.teresa_torch_switch_1"
+          icon: "torch"
+        - name: "Front torch"
+          entity: "switch.front_light_torch_switch_1"
+          icon: "torch"
+        - name: "Street sign"
+          entity: "switch.street_sign_switch_1"
+          icon: "sign"
+        - name: "Street lamp"
+          entity: "switch.street_lamp_switch_socket_1"
+          icon: "lamp"
+        - name: "Living RGB"
+          entity: "light.living_room_rgbic_led"
+          icon: "rgb"
+    security:
+      # alarm_control_panel entity — set this to your own panel's main
+      # partition (any integration works; the Eldes ESIM364 is what this
+      # was developed against). Leave blank to hide the arm/disarm section.
+      alarm_panel: "alarm_control_panel.home"
+      # Optional shared PIN used by Disarm. Prefer sending it from the UI,
+      # but this lets a plain button work without prompting.
+      alarm_code: ""
+      # Named gates the user cares about. Any entity domain works — the
+      # backend picks the right service (switch.turn_on / button.press /
+      # cover.open_cover / script.turn_on / input_boolean.turn_on).
+      # Add a `contact` entity_id (binary_sensor) to show open/closed state.
+      # Set `toggle: true` for a latching switch (on = engaged) so a second
+      # tap releases it; leave it out for momentary relays. When unset, a
+      # gate whose `contact` is its own `entity` toggles automatically.
+      gates:
+        - name: "Garage gates"
+          entity: "switch.garage_gates"
+          # Prefer a dedicated door contact here: an alarm-panel zone of the
+          # same name usually follows the panel's armed state, not the
+          # physical door.
+          contact: "binary_sensor.garage_door_contact"
+          icon: "mdi:garage"
+        - name: "Yard gates"
+          entity: "switch.yard_gates"
+          contact: ""
+          icon: "mdi:gate"
+        - name: "Gate opener"
+          # A latching opener: the switch stays on while the gate is
+          # engaged, so a tap toggles it and the status chip reads the
+          # switch's own state.
+          entity: "switch.gate_opener_switch_1"
+          contact: "switch.gate_opener_switch_1"
+          contact_kind: "gate"
+          toggle: true
+          icon: "mdi:door"
+      # Extra zones surfaced under the alarm panel — door/window contacts,
+      # gas / fire / glass-break sensors. `kind` drives the localised status
+      # label (contact / door / window / motion / fire / gas / glass / flood).
+      # Two illustrative entries showing the two common shapes (a contact and
+      # a motion zone). Replace them with your own — add one entry per zone
+      # you want on the panel; an empty list hides the section entirely.
+      zones:
+        - name: "Front door"
+          entity: "binary_sensor.front_door"
+          kind: "door"
+        - name: "Hallway"
+          entity: "binary_sensor.hallway_motion"
+          kind: "motion"
+# Notes:
+# - Set the RTSP camera password from the add-on configuration UI, not this
+#   file. `url` may embed `user:pass@host` inline; if so, the separate
+#   username/password fields are ignored.
+# - When `home_assistant.use_supervisor: true` and the add-on is running
+#   inside HAOS, the supervisor injects SUPERVISOR_TOKEN and the backend
+#   uses it — leave `base_url` and `token` empty in that case.
+# - For running the add-on against a remote HA install, set
+#   `use_supervisor: false`, `base_url: http://your-ha:8123`, and a
+#   long-lived access token.
+# - The Solax entity IDs default to the wills106/solax_modbus custom
+#   component naming for Gen4 X3-Hybrid. Edit them to match your setup.
+schema:
+  cameras:
+    - name: str
+      url: str
+      username: str?
+      password: password?
+      transport: list(tcp|udp)?
+  hls_segment_seconds: int(1,10)
+  hls_list_size: int(2,20)
+  idle_shutdown_seconds: int(5,600)
+  low_latency_transcode: bool?
+  stream_max_fps: int(0,60)?
+  auth_username: str?
+  auth_password: password?
+  allowed_hosts:
+    - str?
+  mobile_token: password?
+  mobile_entities:
+    - str
+  mobile_doors:
+    - str?
+  mobile_person: str?
+  home_assistant:
+    use_supervisor: bool?
+    base_url: str?
+    token: password?
+    ptz_preset_select: str?
+    solar:
+      import: str?
+      export: str?
+      house_use: str?
+      pv_total: str?
+      pv1: str?
+      pv2: str?
+      today_solar: str?
+      today_export: str?
+      today_import: str?
+      total_solar: str?
+      solax_today_import: str?
+      solax_today_export: str?
+      solax_today_house: str?
+      pv1_voltage: str?
+      pv2_voltage: str?
+      pv1_current: str?
+      pv2_current: str?
+      measured_power: str?
+      run_mode: str?
+      grid_runtime: str?
+      p1_import_total: str?
+      # Deprecated (ignored): kept in the schema so installs that still
+      # have tariff sensors in their stored options keep validating.
+      p1_import_t1: str?
+      p1_import_t2: str?
+      p1_export_total: str?
+      p1_export_t1: str?
+      p1_export_t2: str?
+      controls:
+        - name: str
+          entity: str
+          icon: str?
+    security:
+      alarm_panel: str?
+      alarm_code: password?
+      gates:
+        - name: str
+          entity: str
+          contact: str?
+          contact_kind: str?
+          icon: str?
+          toggle: bool?
+      zones:
+        - name: str
+          entity: str
+          kind: str?
