@@ -1,5 +1,5 @@
 name: PZM Home Dashboard
-version: "0.3.0"
+version: "0.3.1"
 image: "ghcr.io/mindaugasbalciunas/pzm-home-dashboard"
 slug: pzm_home_dashboard
 description: >-
@@ -42,7 +42,8 @@ options:
   # keep the page open to the whole LAN. Opening the dashboard from the HA
   # sidebar never asks — Home Assistant already signed you in. A device stays
   # signed in for a year (renewed on use); changing the password signs every
-  # device out.
+  # device out. At the next start the add-on keeps only a hash of it and puts
+  # "saved-as-hash:..." here; to change it, type a new one over that.
   auth_username: "admin"
   auth_password: ""
   # Only matters while auth_password is empty: extra hostnames the dashboard
