@@ -4,6 +4,13 @@ All notable changes to the **PZM Home Dashboard** add-on are listed here.
 The format follows Home Assistant's convention: the newest release comes first
 and version headers match the `version:` field in `config.yaml`.
 
+## 0.3.3
+
+- **Camera positions for the living room.** The living room camera gets the same preset buttons as TrackMix, with its own positions, such as Living room and Wall. They sit at the bottom left of its picture and stay almost invisible until you tap: the first tap shows them, the second moves the camera. Drag or resize them in edit mode.
+- **Refresh moved into the menu.** Pulling the page down no longer refreshes it; use ☰ → Refresh instead.
+- **The menu button is now a tile like the others.** It takes a free spot on the first screen, or the top left corner when there is none. In edit mode, hold to move it or drag its corner to resize; a tap still opens the menu.
+- The app hasn't changed; there is nothing to reinstall on the phone.
+
 ## 0.3.2
 
 - **Open the dashboard by its https name at home and over Tailscale.** List the networks that count as home under `proxy_home_networks` in the add-on's settings, save and restart. They get the sign-in page; everyone else coming through the proxy still only reaches the phone app's read-only part. Nothing changes until you list something.
@@ -27,8 +34,4 @@ and version headers match the `version:` field in `config.yaml`.
 ## 0.2.90
 
 - Updates install faster: Home Assistant now downloads a ready-built version instead of building it on the box. Nothing changes in the panel or the app, and there is nothing to reinstall on the phone.
-
-## 0.2.89
-
-- App (0.2.40): the camera card and widget arrange nine or more cameras properly. Before, a ninth camera would have taken a whole row for itself. Install this app version before adding another camera.
 

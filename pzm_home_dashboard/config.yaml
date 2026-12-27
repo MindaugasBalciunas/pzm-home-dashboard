@@ -1,5 +1,5 @@
 name: PZM Home Dashboard
-version: "0.3.2"
+version: "0.3.3"
 image: "ghcr.io/mindaugasbalciunas/pzm-home-dashboard"
 slug: pzm_home_dashboard
 description: >-
@@ -84,6 +84,8 @@ options:
     # Select entity holding the TrackMix camera's PTZ position presets —
     # drives the PTZ preset card (one icon button per preset).
     ptz_preset_select: "select.trackmix_ptz_preset"
+    # The same for the living room camera — its own preset card.
+    ptz_preset_select_living_room: "select.living_room_ptz_preset_2"
     solar:
       import: "sensor.solax_inverter_solax_grid_import"
       export: "sensor.solax_inverter_solax_grid_export"
@@ -225,6 +227,7 @@ schema:
     base_url: str?
     token: password?
     ptz_preset_select: str?
+    ptz_preset_select_living_room: str?
     solar:
       import: str?
       export: str?
