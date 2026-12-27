@@ -1,5 +1,5 @@
 name: PZM Home Dashboard
-version: "0.3.1"
+version: "0.3.2"
 image: "ghcr.io/mindaugasbalciunas/pzm-home-dashboard"
 slug: pzm_home_dashboard
 description: >-
@@ -50,6 +50,11 @@ options:
   # may be opened under. IP addresses and local names (homeassistant.local,
   # *.lan, *.ts.net, ...) always work.
   allowed_hosts: []
+  # Networks that may open the whole dashboard through your reverse proxy
+  # (https://your-name), after sign-in: an address, or a range such as
+  # 192.168.1.0/24. Others coming that way only reach the phone app's API.
+  # Needs auth_password, and the proxy running as an add-on (see README).
+  proxy_home_networks: []
   mobile_token: ""
   mobile_entities:
     - sensor.p1_meter_power
@@ -205,6 +210,8 @@ schema:
   stream_max_fps: int(0,60)?
   auth_username: str?
   auth_password: password?
+  proxy_home_networks:
+    - str?
   allowed_hosts:
     - str?
   mobile_token: password?

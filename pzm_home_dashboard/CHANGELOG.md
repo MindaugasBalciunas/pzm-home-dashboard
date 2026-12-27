@@ -4,6 +4,10 @@ All notable changes to the **PZM Home Dashboard** add-on are listed here.
 The format follows Home Assistant's convention: the newest release comes first
 and version headers match the `version:` field in `config.yaml`.
 
+## 0.3.2
+
+- **Open the dashboard by its https name at home and over Tailscale.** List the networks that count as home under `proxy_home_networks` in the add-on's settings, save and restart. They get the sign-in page; everyone else coming through the proxy still only reaches the phone app's read-only part. Nothing changes until you list something.
+
 ## 0.3.1
 
 - **After updating, choose a new dashboard password:** Settings → Apps → PZM Home Dashboard → Configuration → `auth_password`, save and restart. The old one was kept as plain text in Home Assistant's settings and is still in earlier backups. The wall tablet and every phone have to sign in again; this happens once at the update in any case.
@@ -27,10 +31,4 @@ and version headers match the `version:` field in `config.yaml`.
 ## 0.2.89
 
 - App (0.2.40): the camera card and widget arrange nine or more cameras properly. Before, a ninth camera would have taken a whole row for itself. Install this app version before adding another camera.
-
-## 0.2.88
-
-- Cameras widget (app 0.2.39): after a tap on refresh, or an unlock on Wi-Fi, it shows new pictures several times over about a minute instead of once.
-- App: with Live off, still pictures refresh every 10 seconds (30 on mobile data) instead of once a minute. Full-screen video no longer competes with stills, and starts with a shorter buffer.
-- Still pictures from all cameras are fetched together instead of three at a time.
 
