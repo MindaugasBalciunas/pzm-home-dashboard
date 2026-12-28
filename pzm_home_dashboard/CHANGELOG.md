@@ -4,6 +4,12 @@ All notable changes to the **PZM Home Dashboard** add-on are listed here.
 The format follows Home Assistant's convention: the newest release comes first
 and version headers match the `version:` field in `config.yaml`.
 
+## 0.3.5
+
+- **App: Rooms scrolls properly.** A thumb that started slightly sideways was taken for a page swipe, so nothing scrolled. On a phone the pages now only scroll; change them with the marks at the bottom. The dashboard and Rooms in a phone's browser do the same. The wall panel still swipes.
+- **App: no flicker when swiping between cameras.** The last picture stays until the live one is there, then fades into it.
+- **Camera widget:** no names on the pictures any more.
+
 ## 0.3.4
 
 - **To do once:** load the new house file (3D house → Menu → Load house file…), or the pillar at the entrance stays.
@@ -53,13 +59,4 @@ and version headers match the `version:` field in `config.yaml`.
 - **Home Assistant no longer keeps the dashboard password.** At start the add-on turns it into a hash and puts "saved-as-hash:…" in its place. To change it later, type a new one over that and restart.
 - If the stored hash is ever lost, nobody can sign in with a password until you set a new one. Opening the dashboard from the Home Assistant sidebar always works.
 - Guessing passwords is slower, and a flood of attempts from the internet can't hold up the wall tablet.
-
-## 0.3.0
-
-- **New: your house in 3D.** On the wall panel, swipe left on the dashboard: outside, ground floor and upper floor follow, and the strip at the bottom leads back. Turn the house with a finger, zoom with two.
-- **To do once:** open the 3D house (swipe, or side menu → 3D house) and choose **Load house file…**. Your house stays in your own Home Assistant and is never part of the download. Until then you can look at a sample.
-- Place your devices as buttons in the house, and furniture where it stands, with **Arrange**. Lamps answer to one tap; gates, covers, locks and the alarm need a second one.
-- The view follows the season and the time of day, or pick them yourself at the top left.
-- App (0.3.0): the same 3D house, with controls. It works on your home network or with Tailscale only, never through the public address. Install this version on the phone.
-- Lighter on the tablet: while the house is open, the cameras behind it pause and come back when you close it.
 
