@@ -1,5 +1,5 @@
 name: PZM Home Dashboard
-version: "0.3.3"
+version: "0.3.4"
 image: "ghcr.io/mindaugasbalciunas/pzm-home-dashboard"
 slug: pzm_home_dashboard
 description: >-
@@ -15,6 +15,8 @@ ingress_port: 8099
 panel_icon: mdi:home-lightning-bolt
 panel_title: PZM Home
 homeassistant_api: true
+# Video pieces live a few seconds: in memory, so they don't wear out the disk.
+tmpfs: true
 ports:
   8099/tcp: null
 ports_description:
