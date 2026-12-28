@@ -4,6 +4,10 @@ All notable changes to the **PZM Home Dashboard** add-on are listed here.
 The format follows Home Assistant's convention: the newest release comes first
 and version headers match the `version:` field in `config.yaml`.
 
+## 0.3.7
+
+- **App: Rooms no longer gets stuck when the thumb starts at the bottom.** A swipe that began on the page buttons did nothing, across the whole width of the screen. It now scrolls the page, and a sideways swipe there still changes pages. The same in a phone's browser.
+
 ## 0.3.6
 
 - **App: the flash when a camera opens or you swipe to the next one is gone.** The live picture was stretched over the whole screen for an instant before it took its shape. It now stays covered until it fits, in the camera card too.
@@ -53,8 +57,4 @@ and version headers match the `version:` field in `config.yaml`.
 - **Refresh moved into the menu.** Pulling the page down no longer refreshes it; use ☰ → Refresh instead.
 - **The menu button is now a tile like the others.** It takes a free spot on the first screen, or the top left corner when there is none. In edit mode, hold to move it or drag its corner to resize; a tap still opens the menu.
 - The app hasn't changed; there is nothing to reinstall on the phone.
-
-## 0.3.2
-
-- **Open the dashboard by its https name at home and over Tailscale.** List the networks that count as home under `proxy_home_networks` in the add-on's settings, save and restart. They get the sign-in page; everyone else coming through the proxy still only reaches the phone app's read-only part. Nothing changes until you list something.
 
