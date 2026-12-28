@@ -4,6 +4,13 @@ All notable changes to the **PZM Home Dashboard** add-on are listed here.
 The format follows Home Assistant's convention: the newest release comes first
 and version headers match the `version:` field in `config.yaml`.
 
+## 0.3.8
+
+- **The app needs reinstalling** for this one.
+- App: Rooms scrolls and the 3D house turns however quickly you swipe. The dashboard hidden behind
+  them was taking quick swipes away.
+- App: the dashboard no longer keeps drawing behind Rooms, the 3D house or a full-screen camera.
+
 ## 0.3.7
 
 - **App: Rooms no longer gets stuck when the thumb starts at the bottom.** A swipe that began on the page buttons did nothing, across the whole width of the screen. It now scrolls the page, and a sideways swipe there still changes pages. The same in a phone's browser.
@@ -50,11 +57,4 @@ and version headers match the `version:` field in `config.yaml`.
 - **It recovers by itself** after a dropped connection or a page that broke, without a reload by hand. A camera that refuses its password isn't asked again for an hour, so it doesn't get locked.
 - **Offline for a while is normal.** Something silent for more than 2 days, such as garden sensors in winter, is listed quietly and doesn't count. Gas, fire and water sensors always do.
 - **New app version.** The same Rooms page on the phone, at home or over Tailscale. On the widget every bar says what it is, the graph's text no longer covers the curve, times are 24-hour, and a tap on HOME opens Rooms. Install the update from the app.
-
-## 0.3.3
-
-- **Camera positions for the living room.** The living room camera gets the same preset buttons as TrackMix, with its own positions, such as Living room and Wall. They sit at the bottom left of its picture and stay almost invisible until you tap: the first tap shows them, the second moves the camera. Drag or resize them in edit mode.
-- **Refresh moved into the menu.** Pulling the page down no longer refreshes it; use ☰ → Refresh instead.
-- **The menu button is now a tile like the others.** It takes a free spot on the first screen, or the top left corner when there is none. In edit mode, hold to move it or drag its corner to resize; a tap still opens the menu.
-- The app hasn't changed; there is nothing to reinstall on the phone.
 
