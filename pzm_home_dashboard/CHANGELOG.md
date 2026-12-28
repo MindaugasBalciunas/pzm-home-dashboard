@@ -4,6 +4,11 @@ All notable changes to the **PZM Home Dashboard** add-on are listed here.
 The format follows Home Assistant's convention: the newest release comes first
 and version headers match the `version:` field in `config.yaml`.
 
+## 0.3.6
+
+- **App: the flash when a camera opens or you swipe to the next one is gone.** The live picture was stretched over the whole screen for an instant before it took its shape. It now stays covered until it fits, in the camera card too.
+- **House widget:** the plain list of inverter readings at the bottom is gone. Today and this month beside last year are number tiles now, with all solar since the panels were installed. Everything the list showed is still in the app.
+
 ## 0.3.5
 
 - **App: Rooms scrolls properly.** A thumb that started slightly sideways was taken for a page swipe, so nothing scrolled. On a phone the pages now only scroll; change them with the marks at the bottom. The dashboard and Rooms in a phone's browser do the same. The wall panel still swipes.
@@ -52,11 +57,4 @@ and version headers match the `version:` field in `config.yaml`.
 ## 0.3.2
 
 - **Open the dashboard by its https name at home and over Tailscale.** List the networks that count as home under `proxy_home_networks` in the add-on's settings, save and restart. They get the sign-in page; everyone else coming through the proxy still only reaches the phone app's read-only part. Nothing changes until you list something.
-
-## 0.3.1
-
-- **After updating, choose a new dashboard password:** Settings → Apps → PZM Home Dashboard → Configuration → `auth_password`, save and restart. The old one was kept as plain text in Home Assistant's settings and is still in earlier backups. The wall tablet and every phone have to sign in again; this happens once at the update in any case.
-- **Home Assistant no longer keeps the dashboard password.** At start the add-on turns it into a hash and puts "saved-as-hash:…" in its place. To change it later, type a new one over that and restart.
-- If the stored hash is ever lost, nobody can sign in with a password until you set a new one. Opening the dashboard from the Home Assistant sidebar always works.
-- Guessing passwords is slower, and a flood of attempts from the internet can't hold up the wall tablet.
 
