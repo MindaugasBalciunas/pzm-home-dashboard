@@ -4,6 +4,17 @@ All notable changes to the **PZM Home Dashboard** add-on are listed here.
 The format follows Home Assistant's convention: the newest release comes first
 and version headers match the `version:` field in `config.yaml`.
 
+## 0.3.11
+
+- **The app needs reinstalling** for this one. It now has what the wall panel has:
+- App, 3D house: live weather, Power, Sun, Shade and the rain and plane map, with the street around.
+- App, Rooms: outside temperature, solar, home and grid on top. Hold a lamp for brightness and colour.
+- App: what needs you, by name, on the main page and in Rooms. Away from home it says why it can't check.
+- App: a camera that can turn has its saved positions under the full-screen picture.
+- App: the weather card shows the coming hours.
+- App: Back closes an open window first, then the page.
+- Lamp brightness and colour: a change that fails says so, and one made just before closing still counts.
+
 ## 0.3.10
 
 - The 3D house is calm: devices are small icons, yellow when on, and room temperatures are just the number. What stands open or alarms keeps its name. Tap the house to see every name for ten seconds; one tap on an icon still switches it, gates and the alarm still ask twice. What is offline shows only with the names.
@@ -37,9 +48,4 @@ Weather is from Open-Meteo, maps and houses from OpenStreetMap, rain from RainVi
 ## 0.3.7
 
 - **App: Rooms no longer gets stuck when the thumb starts at the bottom.** A swipe that began on the page buttons did nothing, across the whole width of the screen. It now scrolls the page, and a sideways swipe there still changes pages. The same in a phone's browser.
-
-## 0.3.6
-
-- **App: the flash when a camera opens or you swipe to the next one is gone.** The live picture was stretched over the whole screen for an instant before it took its shape. It now stays covered until it fits, in the camera card too.
-- **House widget:** the plain list of inverter readings at the bottom is gone. Today and this month beside last year are number tiles now, with all solar since the panels were installed. Everything the list showed is still in the app.
 
