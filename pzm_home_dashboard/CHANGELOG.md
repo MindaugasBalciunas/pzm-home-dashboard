@@ -4,6 +4,14 @@ All notable changes to the **PZM Home Dashboard** add-on are listed here.
 The format follows Home Assistant's convention: the newest release comes first
 and version headers match the `version:` field in `config.yaml`.
 
+## 0.3.10
+
+- The 3D house is calm: devices are small icons, yellow when on, and room temperatures are just the number. What stands open or alarms keeps its name. Tap the house to see every name for ten seconds; one tap on an icon still switches it, gates and the alarm still ask twice. What is offline shows only with the names.
+- On a phone, a dark panel no longer covers half the 3D house when you zoom out.
+- Power asks which panels are on PV1 on a phone too; before, only the two buttons were there.
+- The kids' lights and temperature go to the room with the beds, the guests' to the room with the sofa, when they are added.
+- A large pond or wood at the edge of the street is no longer missing.
+
 ## 0.3.9
 
 The 3D house shows what is going on around it. A bar below the outside view has five buttons:
@@ -34,10 +42,4 @@ Weather is from Open-Meteo, maps and houses from OpenStreetMap, rain from RainVi
 
 - **App: the flash when a camera opens or you swipe to the next one is gone.** The live picture was stretched over the whole screen for an instant before it took its shape. It now stays covered until it fits, in the camera card too.
 - **House widget:** the plain list of inverter readings at the bottom is gone. Today and this month beside last year are number tiles now, with all solar since the panels were installed. Everything the list showed is still in the app.
-
-## 0.3.5
-
-- **App: Rooms scrolls properly.** A thumb that started slightly sideways was taken for a page swipe, so nothing scrolled. On a phone the pages now only scroll; change them with the marks at the bottom. The dashboard and Rooms in a phone's browser do the same. The wall panel still swipes.
-- **App: no flicker when swiping between cameras.** The last picture stays until the live one is there, then fades into it.
-- **Camera widget:** no names on the pictures any more.
 
