@@ -1,5 +1,5 @@
 name: PZM Home Dashboard
-version: "0.3.8"
+version: "0.3.9"
 image: "ghcr.io/mindaugasbalciunas/pzm-home-dashboard"
 slug: pzm_home_dashboard
 description: >-
