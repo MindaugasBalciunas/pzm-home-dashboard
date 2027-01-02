@@ -4,6 +4,12 @@ All notable changes to the **PZM Home Dashboard** add-on are listed here.
 The format follows Home Assistant's convention: the newest release comes first
 and version headers match the `version:` field in `config.yaml`.
 
+## 0.3.12
+
+- Nothing to reinstall: the app is the same.
+- Wall panel: pulling the page down no longer refreshes it, so the 3D house stays as it was.
+- Rooms: dragging a finger over a lamp no longer counts as holding it.
+
 ## 0.3.11
 
 - **The app needs reinstalling** for this one. It now has what the wall panel has:
@@ -44,8 +50,4 @@ Weather is from Open-Meteo, maps and houses from OpenStreetMap, rain from RainVi
 - App: Rooms scrolls and the 3D house turns however quickly you swipe. The dashboard hidden behind
   them was taking quick swipes away.
 - App: the dashboard no longer keeps drawing behind Rooms, the 3D house or a full-screen camera.
-
-## 0.3.7
-
-- **App: Rooms no longer gets stuck when the thumb starts at the bottom.** A swipe that began on the page buttons did nothing, across the whole width of the screen. It now scrolls the page, and a sideways swipe there still changes pages. The same in a phone's browser.
 
